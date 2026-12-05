@@ -4,7 +4,6 @@
  */
 package com.andrusoft.planning.product.app.view;
 
-import com.andrusoft.planning.product.app.controller.CompareDoubleValue;
 import com.andrusoft.planning.product.app.controller.InventoryController;
 import com.andrusoft.planning.product.app.model.Inventory;
 import java.io.File;
@@ -21,7 +20,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -37,34 +35,29 @@ import javafx.stage.Stage;
  */
 public class InventoryWindow extends VBox{
     private Button btnCargar;
-    private Label lblTitulo;
+    private final Label lblTitulo = new Label("Inventario");
     private TableView<Inventory> tablaInventario;
-    private FileChooser fileChooser;
+    private final FileChooser fileChooser = new FileChooser();
     private File fileSelected;
-    private InventoryController controller;
-    private Label lblProductField;
-    private TextField txtProductField;
+    private final InventoryController controller = new InventoryController();
+    private final Label lblProductField= new Label("Producto:");
+    private final TextField txtProductField=new TextField();
     private Button btnSearchProduct;
     private Button btnZeroProuctSearch;
 
     public InventoryWindow() {
         super();
         this.setId("InventoryWindow");
-        this.lblProductField= new Label("Producto:");
-        this.txtProductField=new TextField();
         createBtnCargar();
         createBtnSearch();
         createBtnZeroSearch();
-        this.controller=new InventoryController();
         createTablaInventario();
         updateInventoryTable();
-        this.fileChooser=new FileChooser();
         this.fileChooser.setTitle("Seleccionar Archivo a cargar");
-        this.fileChooser.getExtensionFilters().add(new ExtensionFilter("Excel FIles", "*.xls"));
+        this.fileChooser.getExtensionFilters().add(new ExtensionFilter("Excel Files", "*.xls"));
         HBox boxButtons = createButtonBox();
         HBox boxSearch = createSearchBox();
-        super.setAlignment(Pos.TOP_LEFT);        
-        this.lblTitulo=new Label("Inventario");
+        super.setAlignment(Pos.TOP_LEFT);
         ObservableList<Node> uiList = FXCollections.observableArrayList();
         uiList.add(this.lblTitulo);
         uiList.add(boxButtons);        
@@ -86,7 +79,6 @@ public class InventoryWindow extends VBox{
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Info");
             alert.setContentText("El archivo seleccionado es: " + InventoryWindow.this.fileSelected.getAbsolutePath());
-            //updateInventoryTable();
             createTablaInventario();
             updateInventoryTable();
             alert.showAndWait();            
@@ -157,11 +149,13 @@ public class InventoryWindow extends VBox{
                 Double value = Double.valueOf(item);            
                 super.updateItem(item,  empty);
                 setText(item);
-                if (CompareDoubleValue.isNegative(value)){                
+                double signum = Math.signum(value);
+                if (signum <=0 ) {                
                     setTextFill(Color.BLUE);
                     setStyle("-fx-background-color: #ffcccc;");
                 } else{
                     setTextFill(Color.GREEN);
+                    setStyle("-fx-background-color: #ffffff;");
                 }
             }                   
           }
@@ -176,17 +170,6 @@ public class InventoryWindow extends VBox{
          
         this.tablaInventario.getColumns().addAll(fechaCargue, referencia, producto, tamLote, existencia, invMin, indicador1, expor, ace, programacion, mes);        
         updateInventoryTable();
-        //colorTableRow();
-        /*this.tablaInventario.setRowFactory(tv-> new TableRow<Inventory>() {
-            @Override
-            protected void updateItem(Inventory inv, boolean empty) {
-                if (inv!=null) {                    
-                    if(CompareDoubleValue.isNegative(inv.getIndicador1())) {
-                        setStyle("-fx-background-color: #ffcccc;");
-                    }
-                }
-            }
-        });*/
     }
     
     private HBox createButtonBox() {
@@ -221,31 +204,15 @@ public class InventoryWindow extends VBox{
 
     private void updateInventoryTable() {
         this.tablaInventario.getItems().removeAll();
-        //ObservableList<Inventory> inventario = FXCollections.observableArrayList(controller.getInventoryByDate(LocalDate.now()));        
         ObservableList<Inventory> inventario = FXCollections.observableArrayList(controller.getAllInventory());        
         this.tablaInventario.setItems(inventario);
         this.tablaInventario.refresh();
-        //colorTableRow();
     }
-    
-    /*private void colorTableRow() {
-        this.tablaInventario.setRowFactory(tv-> new TableRow<Inventory>() {
-            @Override
-            protected void updateItem(Inventory inv, boolean empty) {
-                if (inv!=null) {                    
-                    if(CompareDoubleValue.isNegative(inv.getIndicador1())) {
-                        setStyle("-fx-background-color: #ffcccc;");
-                    }
-                }
-            }
-        });
-    }*/
 
     private void updateInventoryTableByProduct(String productName) {
         this.tablaInventario.getItems().removeAll();
         ObservableList<Inventory> inventario = FXCollections.observableArrayList(controller.getInventoryByProduct(productName+'%'));        
         this.tablaInventario.setItems(inventario);
-        //colorTableRow();
         this.tablaInventario.refresh();
         
     }
@@ -255,7 +222,6 @@ public class InventoryWindow extends VBox{
         this.tablaInventario.getItems().removeAll();
         ObservableList<Inventory> inventario = FXCollections.observableArrayList(controller.getInventoryByProductZero());        
         this.tablaInventario.setItems(inventario);
-        //colorTableRow();
         this.tablaInventario.refresh();        
     }
 
