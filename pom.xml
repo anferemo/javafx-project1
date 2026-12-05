@@ -13,7 +13,7 @@
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>16</version>            
+            <version>18</version>            
         </dependency>
         
         <!-- Source: https://mvnrepository.com/artifact/com.h2database/h2 -->
