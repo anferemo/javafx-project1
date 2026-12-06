@@ -24,7 +24,6 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
 import javafx.stage.Stage;
@@ -137,30 +136,14 @@ public class InventoryWindow extends VBox{
             return new SimpleStringProperty(String.valueOf(cellData.getValue().getProgramacion()));
         });
         
+        
+        
         TableColumn<Inventory, String> indicador1 = new TableColumn<>("Indicador1");
         indicador1.setCellValueFactory(cellData-> {            
             return new SimpleStringProperty(String.valueOf(cellData.getValue().getIndicador1()));
         });
 
-        indicador1.setCellFactory(col-> new TableCell<>(){
-        @Override
-        protected void updateItem(String item, boolean empty) {
-            if(!empty) {
-                Double value = Double.valueOf(item);            
-                super.updateItem(item,  empty);
-                setText(item);
-                double signum = Math.signum(value);
-                if (signum <=0 ) {                
-                    setTextFill(Color.BLUE);
-                    setStyle("-fx-background-color: #ffcccc;");
-                } else{
-                    setTextFill(Color.GREEN);
-                    setStyle("-fx-background-color: #ffffff;");
-                }
-            }                   
-          }
-        });
-
+        indicador1.setCellFactory(col-> new InventoryTableCell());
         
         
         TableColumn<Inventory, String> mes = new TableColumn<>("Mes");
@@ -231,6 +214,5 @@ public class InventoryWindow extends VBox{
             updateInventoryByZeroProduct();
         });
     }
-    
     
 }
