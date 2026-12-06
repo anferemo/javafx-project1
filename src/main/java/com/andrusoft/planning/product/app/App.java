@@ -1,10 +1,10 @@
 package com.andrusoft.planning.product.app;
 
+import com.andrusoft.planning.product.app.controller.InventoryController;
 import com.andrusoft.planning.product.app.controller.LoteController;
-import com.andrusoft.planning.product.app.dao.LoteDAO;
+import com.andrusoft.planning.product.app.view.InventoryWindow;
 import com.andrusoft.planning.product.app.view.LoteWindow;
 import com.andrusoft.planning.product.app.view.ProductoWindow;
-import com.andrusoft.planning.product.app.view.Pagina2Pane;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javafx.application.Application;
@@ -26,11 +26,19 @@ import javafx.stage.Stage;
 public class App extends Application {
     
     private static final Logger logger = Logger.getLogger(App.class.getName());
+    
+    private ProductoWindow productoView;
+    private LoteWindow loteView;
+    private InventoryWindow inventoryView;
+    private InventoryController inventoryController;
 
     @Override
     public void start(Stage stage) {
         var javaVersion = SystemInfo.javaVersion();
         var javafxVersion = SystemInfo.javafxVersion();
+        
+        inventoryController=new InventoryController();
+        
         
         DatabaseConnection database= null;        
         
@@ -43,7 +51,11 @@ public class App extends Application {
                 database.createSchema();
             }
             
-            loadLoteData();
+            MyBatisConnection.init();
+                        
+            
+            
+            //loadLoteData();
             
             
         } catch (Exception ex) {
@@ -54,10 +66,14 @@ public class App extends Application {
         label.setId("Principal");
         
         //Se crean las vistas(paginas)
-        var productoView = new ProductoWindow();
-        var loteView = new LoteWindow();
+        productoView = new ProductoWindow();
+        loteView = new LoteWindow();
+        inventoryView = new InventoryWindow();
         
-        StackPane paginaApp = new StackPane(label, productoView, loteView);
+        createTables();
+       
+        
+        StackPane paginaApp = new StackPane(label, productoView, loteView, inventoryView);
         paginaApp.setId("contenido");
         
         MenuBar menuBar = createMenuUI(paginaApp);
@@ -67,7 +83,8 @@ public class App extends Application {
         
         
         VBox principal = new VBox(menuBox, paginaApp);
-        var scene = new Scene(principal, 640, 480);
+        //var scene = new Scene(principal, 640, 480);
+        var scene = new Scene(principal);
         scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
         
         stage.setScene(scene);
@@ -87,6 +104,11 @@ public class App extends Application {
         MenuItem item2 = new MenuItem("Ver"); 
         menu2.getItems().add(item2);        
         menuBar.getMenus().addAll(menu1, menu2);
+        
+        Menu menu3 = new Menu("Inventario");
+        MenuItem itemLoadFile = new MenuItem("Ver Inventario");
+        menu3.getItems().add(itemLoadFile);
+        menuBar.getMenus().add(menu3);
         
          itemVerProducto.setOnAction((ActionEvent action) -> {            
             contenido.getChildren().forEach((var page) -> {
@@ -118,6 +140,16 @@ public class App extends Application {
             });            
         });
         
+        itemLoadFile.setOnAction((ActionEvent action)-> {
+            contenido.getChildren().forEach((var page) -> {
+                if(!page.getId().equals("InventoryWindow") && !page.getId().equals("MenuBar")) {
+                    page.setVisible(false);
+                } else {
+                    page.setVisible(true);
+                }
+            });
+        });
+        
         return menuBar;
     }
 
@@ -125,9 +157,15 @@ public class App extends Application {
         launch();
     }
 
-    private void loadLoteData() throws Exception{
+    /*private void loadLoteData() throws Exception{
         LoteController loteCont = new LoteController();
         loteCont.loadLoteData();        
+    }*/
+
+    private void createTables() {
+        inventoryController.createTable();
+        //inventoryController.createPrimaryKey();
+        logger.log(Level.INFO, "Tabla de inventarios creada");
     }
 
 }
