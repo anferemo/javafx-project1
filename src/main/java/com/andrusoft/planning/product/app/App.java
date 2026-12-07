@@ -1,20 +1,15 @@
 package com.andrusoft.planning.product.app;
 
 import com.andrusoft.planning.product.app.controller.InventoryController;
-import com.andrusoft.planning.product.app.controller.LoteController;
+import com.andrusoft.planning.product.app.view.ApplicationMenu;
 import com.andrusoft.planning.product.app.view.InventoryWindow;
 import com.andrusoft.planning.product.app.view.LoteWindow;
 import com.andrusoft.planning.product.app.view.ProductoWindow;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javafx.application.Application;
-import javafx.event.ActionEvent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.MenuItem;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -31,6 +26,7 @@ public class App extends Application {
     private LoteWindow loteView;
     private InventoryWindow inventoryView;
     private InventoryController inventoryController;
+    private ApplicationMenu menuBar;
 
     @Override
     public void start(Stage stage) {
@@ -38,7 +34,6 @@ public class App extends Application {
         var javafxVersion = SystemInfo.javafxVersion();
         
         inventoryController=new InventoryController();
-        
         
         DatabaseConnection database= null;        
         
@@ -51,12 +46,7 @@ public class App extends Application {
                 database.createSchema();
             }
             
-            MyBatisConnection.init();
-                        
-            
-            
-            //loadLoteData();
-            
+            MyBatisConnection.init();    
             
         } catch (Exception ex) {
             logger.log(Level.SEVERE, ex.getMessage());
@@ -71,19 +61,16 @@ public class App extends Application {
         inventoryView = new InventoryWindow();
         
         createTables();
-       
         
         StackPane paginaApp = new StackPane(label, productoView, loteView, inventoryView);
         paginaApp.setId("contenido");
         
-        MenuBar menuBar = createMenuUI(paginaApp);
-        
+        //Se crea menu de la aplicacion
+        menuBar = new ApplicationMenu(paginaApp);
         VBox menuBox = new VBox(menuBar);
         menuBox.setId("MenuBar");
-        
-        
         VBox principal = new VBox(menuBox, paginaApp);
-        //var scene = new Scene(principal, 640, 480);
+        
         var scene = new Scene(principal);
         scene.getStylesheets().add(getClass().getResource("/styles.css").toExternalForm());
         
@@ -91,76 +78,9 @@ public class App extends Application {
         stage.show();
     }
     
-    
-    private MenuBar createMenuUI(Pane contenido) {
-        MenuBar menuBar = new MenuBar();
-        Menu menu1 = new Menu("Producto");
-        MenuItem itemVerProducto = new MenuItem("Ver");
-        menu1.getItems().add(itemVerProducto);
-        MenuItem itemVolver = new MenuItem("Volver"); 
-        menu1.getItems().add(itemVolver);
-        
-        Menu menu2 = new Menu("Lotes");
-        MenuItem item2 = new MenuItem("Ver"); 
-        menu2.getItems().add(item2);        
-        menuBar.getMenus().addAll(menu1, menu2);
-        
-        Menu menu3 = new Menu("Inventario");
-        MenuItem itemLoadFile = new MenuItem("Ver Inventario");
-        menu3.getItems().add(itemLoadFile);
-        menuBar.getMenus().add(menu3);
-        
-         itemVerProducto.setOnAction((ActionEvent action) -> {            
-            contenido.getChildren().forEach((var page) -> {
-                if(!page.getId().equals("ProductWindow") && !page.getId().equals("MenuBar")) {
-                    page.setVisible(false);
-                } else {
-                    page.setVisible(true);
-                }
-            });            
-        });
-        
-        item2.setOnAction((ActionEvent action) -> {
-            contenido.getChildren().forEach((var page) -> {
-                if(!page.getId().equals("LoteWindow") && !page.getId().equals("MenuBar")) {
-                    page.setVisible(false);
-                } else {
-                    page.setVisible(true);
-                }
-            });
-        });
-        
-        itemVolver.setOnAction((ActionEvent action) -> {
-            contenido.getChildren().forEach((var page) -> {
-                if(!page.getId().equals("Principal") && !page.getId().equals("MenuBar")) {
-                    page.setVisible(false);
-                } else {
-                    page.setVisible(true);
-                }
-            });            
-        });
-        
-        itemLoadFile.setOnAction((ActionEvent action)-> {
-            contenido.getChildren().forEach((var page) -> {
-                if(!page.getId().equals("InventoryWindow") && !page.getId().equals("MenuBar")) {
-                    page.setVisible(false);
-                } else {
-                    page.setVisible(true);
-                }
-            });
-        });
-        
-        return menuBar;
-    }
-
     public static void main(String[] args) {
         launch();
     }
-
-    /*private void loadLoteData() throws Exception{
-        LoteController loteCont = new LoteController();
-        loteCont.loadLoteData();        
-    }*/
 
     private void createTables() {
         inventoryController.createTable();
