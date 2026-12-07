@@ -5,6 +5,7 @@ import com.andrusoft.planning.product.app.view.ApplicationMenu;
 import com.andrusoft.planning.product.app.view.InventoryWindow;
 import com.andrusoft.planning.product.app.view.LoteWindow;
 import com.andrusoft.planning.product.app.view.ProductoWindow;
+import com.andrusoft.planning.product.app.view.WelcomeWindow;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javafx.application.Application;
@@ -27,11 +28,11 @@ public class App extends Application {
     private InventoryWindow inventoryView;
     private InventoryController inventoryController;
     private ApplicationMenu menuBar;
+    private WelcomeWindow welcomeView;
 
     @Override
     public void start(Stage stage) {
-        var javaVersion = SystemInfo.javaVersion();
-        var javafxVersion = SystemInfo.javafxVersion();
+        
         
         inventoryController=new InventoryController();
         
@@ -51,18 +52,16 @@ public class App extends Application {
         } catch (Exception ex) {
             logger.log(Level.SEVERE, ex.getMessage());
         }
-
-        var label = new Label("Hello, JavaFX " + javafxVersion + ", running on Java " + javaVersion + ".");
-        label.setId("Principal");
         
         //Se crean las vistas(paginas)
+        welcomeView = new WelcomeWindow();
         productoView = new ProductoWindow();
         loteView = new LoteWindow();
         inventoryView = new InventoryWindow();
         
         createTables();
         
-        StackPane paginaApp = new StackPane(label, productoView, loteView, inventoryView);
+        StackPane paginaApp = new StackPane(welcomeView, productoView, loteView, inventoryView);
         paginaApp.setId("contenido");
         
         //Se crea menu de la aplicacion
