@@ -7,12 +7,9 @@ package com.andrusoft.planning.product.app.view;
 import com.andrusoft.planning.product.app.controller.LoteController;
 import com.andrusoft.planning.product.app.controller.ProductController;
 import com.andrusoft.planning.product.app.custom.NumericTextField;
-import com.andrusoft.planning.product.app.dao.LoteDAO;
 import com.andrusoft.planning.product.app.model.Lote;
-import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import javafx.beans.property.SimpleLongProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -41,9 +38,9 @@ import javafx.scene.text.Text;
  */
 public class LoteWindow extends VBox{
     
-    private LoteController controller;
-    private ProductController prodController;
-    private Label lblTitle;
+    private final LoteController controller;
+    private final ProductController prodController;
+    private final Label lblTitle = new Label("Tabla de Lotes");
     private TextField txtProductSearch;
     private Button searchLoteButton;
     private Dialog dialogNewLote;
@@ -58,7 +55,7 @@ public class LoteWindow extends VBox{
         super();
         this.controller=new LoteController();
         this.prodController=new ProductController();                
-        this.lblTitle= new Label("Tabla de Lotes");
+        //this.lblTitle= new Label("Tabla de Lotes");
         createTablaLotes();
         var searchTitle = new Label("Búsqueda: ");        
         HBox searchBox = createSearchBox();
