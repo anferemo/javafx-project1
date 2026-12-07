@@ -1,7 +1,6 @@
 package com.andrusoft.planning.product.app;
 
 import com.andrusoft.planning.product.app.controller.InventoryController;
-import com.andrusoft.planning.product.app.controller.LoteController;
 import com.andrusoft.planning.product.app.view.ApplicationMenu;
 import com.andrusoft.planning.product.app.view.InventoryWindow;
 import com.andrusoft.planning.product.app.view.LoteWindow;
@@ -9,13 +8,8 @@ import com.andrusoft.planning.product.app.view.ProductoWindow;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javafx.application.Application;
-import javafx.event.ActionEvent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.MenuItem;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
